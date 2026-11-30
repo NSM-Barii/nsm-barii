@@ -1,0 +1,43 @@
+title: Jabari Lucien — NSM-Barii
+description: >-
+  Jabari "Barii" Lucien — security researcher and RF/SIGINT engineer working on IoT
+  vulnerability research, signal demodulation, and passive counter-UAS detection.
+url: https://nsmbarii.com
+lang: en
+
+github_username: NSM-Barii
+
+# ── Profile (edit these in one place) ──
+profile:
+  name: Jabari "Barii" Lucien
+  role: Security Researcher · RF/SIGINT Engineer
+  study: B.S. Cybersecurity student
+  email: jabarilucien@proton.me
+  management_email: contact@teamosh.com
+
+# ── Socials ──
+socials:
+  github: https://github.com/NSM-Barii
+  youtube: https://youtube.com/@nsm_barii
+  tiktok: https://www.tiktok.com/@nsm_barii
+  instagram: https://instagram.com/nsm_barii
+  x: https://x.com/nsm_barii
+  linkedin: https://linkedin.com/in/jabari-lucien
+  discord: https://discord.gg/bdmaGwTRNr
+
+# ── Research collection ──
+collections:
+  research:
+    output: true
+    permalink: /research/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: research
+    values:
+      layout: research
+
+# ── Build ──
+markdown: kramdown
+permalink: pretty

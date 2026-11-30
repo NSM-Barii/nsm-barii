@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% if page.title and page.url != '/' %}{{ page.title }} — {{ site.profile.name }}{% else %}{{ site.profile.name }} — {{ site.profile.role }}{% endif %}</title>
+  <meta name="description" content="{{ page.summary | default: site.description | strip_newlines }}" />
+  <link rel="canonical" href="{{ page.url | absolute_url }}" />
+  <link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml" />
+  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="32x32" />
+  <link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}" />
+  <meta name="theme-color" content="#0f1211" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="NSM-Barii" />
+  <meta property="og:title" content="{% if page.title and page.url != '/' %}{{ page.title }}{% else %}{{ site.profile.name }} — {{ site.profile.role }}{% endif %}" />
+  <meta property="og:description" content="{{ page.summary | default: site.description | strip_newlines }}" />
+  <meta property="og:url" content="{{ page.url | absolute_url }}" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:site" content="@nsm_barii" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ '/css/styles.css' | relative_url }}" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="{{ '/' | relative_url }}">nsm-barii</a>
+    <nav class="header-nav">
+      <a href="{{ '/research/' | relative_url }}">research</a>
+      <a href="{{ '/#disclosures' | relative_url }}">disclosures</a>
+      <a href="{{ '/#interviews' | relative_url }}">interviews</a>
+      <a href="{{ '/#tools' | relative_url }}">tools</a>
+      <a href="{{ '/#contact' | relative_url }}">contact</a>
+    </nav>
+    <div class="header-soc">
+      <a href="{{ site.socials.github }}" target="_blank" rel="noopener" title="GitHub">{% include icons.html name="github" %}</a>
+      <a href="{{ site.socials.youtube }}" target="_blank" rel="noopener" title="YouTube">{% include icons.html name="youtube" %}</a>
+      <a href="{{ site.socials.tiktok }}" target="_blank" rel="noopener" title="TikTok">{% include icons.html name="tiktok" %}</a>
+      <a href="{{ site.socials.instagram }}" target="_blank" rel="noopener" title="Instagram">{% include icons.html name="instagram" %}</a>
+      <a href="{{ site.socials.x }}" target="_blank" rel="noopener" title="X">{% include icons.html name="x" %}</a>
+      <a href="{{ site.socials.linkedin }}" target="_blank" rel="noopener" title="LinkedIn">{% include icons.html name="linkedin" %}</a>
+      <a href="{{ site.socials.discord }}" target="_blank" rel="noopener" title="Discord">{% include icons.html name="discord" %}</a>
+    </div>
+  </div>
+</header>
+
+{{ content }}
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span>© {{ 'now' | date: "%Y" }} Jabari Lucien · NSM-Barii</span>
+    <span class="footer-soc">
+      <a href="{{ site.socials.github }}" target="_blank" rel="noopener" title="GitHub">{% include icons.html name="github" %}</a>
+      <a href="{{ site.socials.youtube }}" target="_blank" rel="noopener" title="YouTube">{% include icons.html name="youtube" %}</a>
+      <a href="{{ site.socials.linkedin }}" target="_blank" rel="noopener" title="LinkedIn">{% include icons.html name="linkedin" %}</a>
+      <a href="{{ site.socials.x }}" target="_blank" rel="noopener" title="X">{% include icons.html name="x" %}</a>
+      <a href="{{ site.socials.tiktok }}" target="_blank" rel="noopener" title="TikTok">{% include icons.html name="tiktok" %}</a>
+      <a href="{{ site.socials.instagram }}" target="_blank" rel="noopener" title="Instagram">{% include icons.html name="instagram" %}</a>
+      <a href="{{ site.socials.discord }}" target="_blank" rel="noopener" title="Discord">{% include icons.html name="discord" %}</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

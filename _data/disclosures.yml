@@ -1,0 +1,51 @@
+# One row per disclosed finding. Newest first is handled by the template (sorted by date).
+# status: what's true right now — update when an ID is assigned.
+# writeup: site path to the research page (optional). repo: GitHub repo name (optional).
+
+- date: 2025-12-24
+  product: AuntyFey BLE Smart Padlock
+  finding: Unauthenticated BLE connection flood locks the owner out (CWE-770)
+  status: CVE-2025-15474 · assigned via VulnCheck
+  cve: CVE-2025-15474
+  writeup: /research/ble-smartlock-dos/
+  repo: CVE-2025-15474
+
+- date: 2026-11-17
+  product: Roku OS
+  finding: DIAL protocol ignores ECP "limited mode" — unauthenticated app launch / kill / monitoring
+  status: Reported to VulnCheck · awaiting CVE ID
+  writeup: /research/roku-dial/
+  repo: roku_tv_dial_bypass
+
+- date: 2026-11-18
+  product: Roku OS
+  finding: ECP /launch endpoint bypasses "limited mode" — input switching, app launch, content injection
+  status: Reported to VulnCheck · awaiting CVE ID
+  repo: roku_tv_ecp_bypass
+
+- date: 2026-11-18
+  product: Samsung Tizen Smart TV
+  finding: Inconsistent authentication — surveillance, fingerprinting, geolocation, and app kill without pairing
+  status: Reported to VulnCheck · awaiting CVE ID
+  writeup: /research/samsung-tizen/
+  repo: samsung_tv_auth_bypass
+
+- date: 2026-11-19
+  product: YouTube on Roku TVs
+  finding: Session tokens exposed over unauthenticated DIAL, enabling cast-session hijack
+  status: Reported to VulnCheck · awaiting CVE ID
+  repo: roku_tv_youtube_leaking_sensitive_tokens
+
+- date: 2026-11-20
+  product: Flashforge Adventurer 5M Pro (firmware)
+  finding: 12 findings — unauthenticated command execution, path traversal, hardcoded credentials, unsigned updates, unauthenticated camera
+  status: 12 submitted to VulnCheck · awaiting CVE IDs
+  writeup: /research/flashforge/
+  repo: flashforge-5m-pro-vulnerabilities
+
+- date: 2026-11-28
+  product: Flashforge cloud & update infrastructure
+  finding: 14 findings — unauthenticated update API, exposed servers and source, hardcoded keys, plaintext credentials
+  status: 14 submitted to VulnCheck · awaiting CVE IDs
+  writeup: /research/flashforge/
+  repo: flashforge-web-infrastructure

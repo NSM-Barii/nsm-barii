@@ -1,0 +1,16 @@
+# Research in progress — not yet disclosed. Move an entry to disclosures.yml once it's reported.
+
+- date: 2026-06-04
+  title: TP-Link Archer AX1450 router
+  summary: 802.11 information-element mutation fuzzing aimed at driver-level parsing bugs, plus default-credential testing of the router's SSH service.
+  repo: router_tp_link
+
+- date: 2026-01-20
+  title: Adorcam indoor IP camera
+  summary: BusyBox Telnet exposed on TCP/23 with cleartext authentication (firmware 1.00.11).
+  repo: ip-camera-exposed-telnet
+
+- date: 2025-12-29
+  title: BLE smart plug
+  summary: Improper access control — the plug can be controlled without pairing or authentication.
+  repo: ble-smartplug-improper-access-control

@@ -1,0 +1,46 @@
+# repo: GitHub repo name (omit for closed-source). demo: optional video link.
+
+- name: tarkin
+  summary: Passive, receive-only counter-UAS detection of FPV drones. Closed source.
+  tags: [Counter-UAS, SDR]
+  demo: https://www.youtube.com/shorts/7vSG9y8i2-w
+
+- name: framework
+  summary: Wireless signals and protocol research toolkit — Z-Wave demodulation from raw HackRF IQ, BLE GATT enumeration and fuzzing, 802.11, and mDNS/SSDP fingerprinting.
+  tags: [SIGINT, HackRF, Z-Wave, BLE]
+  repo: framework
+
+- name: flock-back
+  summary: Passive detection of AI license-plate-reader cameras (Flock, Raven, Penguin) from WiFi probe requests and BLE advertisements, with IR-strobe detection for newer units.
+  tags: [WiFi, BLE, Wardriving]
+  repo: flock-back
+
+- name: Dooku
+  summary: Portable wardriving rig — Raspberry Pi 5, multiple monitor-mode adapters, RTL-SDR, GPS, and a live dashboard.
+  tags: [Raspberry Pi, RTL-SDR]
+  repo: Dooku
+
+- name: Yoda
+  summary: Passive RF home monitor — deauth detection and jamming detection via asymmetric EWMA, with tiered alerts.
+  tags: [WiFi, IDS]
+  repo: Yoda
+
+- name: Bluehound
+  summary: BLE reconnaissance and anomaly detection in C++, with weighted RSSI scoring.
+  tags: [BLE, C++]
+  repo: Bluehound
+
+- name: NetCracker
+  summary: 802.11 security testing suite — monitor-mode capture, handshake collection, and access-point analysis.
+  tags: [WiFi]
+  repo: NetCracker
+
+- name: Vader
+  summary: Memory-efficient mass IP scanner (BloomFilter deduplication) for mapping ASNs. Feeds Maul.
+  tags: [Recon]
+  repo: Vader
+
+- name: Maul
+  summary: Infrastructure mapping — reverse DNS, TLS certificates, subdomain and directory enumeration.
+  tags: [Recon]
+  repo: Maul

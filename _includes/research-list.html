@@ -1,0 +1,31 @@
+{% assign items = site.research | sort: "date" | reverse %}
+<ol class="rows">
+  {% for r in items %}
+  <li class="row">
+    <span class="row-date">{{ r.date | date: "%Y-%m-%d" }}</span>
+    <div class="row-main">
+      <a href="{{ r.url | relative_url }}" class="row-title">{{ r.title }}</a>
+      <p class="row-text">{{ r.summary }}</p>
+      {% if r.status %}<span class="row-status">{{ r.status }}</span>{% endif %}
+    </div>
+    {% if r.category %}<span class="row-tag">{{ r.category }}</span>{% endif %}
+  </li>
+  {% endfor %}
+</ol>
+
+{% if site.data.ongoing %}
+<h3 class="sub-heading">In progress</h3>
+<ol class="rows">
+  {% assign ongoing = site.data.ongoing | sort: "date" | reverse %}
+  {% for o in ongoing %}
+  <li class="row">
+    <span class="row-date">{{ o.date | date: "%Y-%m-%d" }}</span>
+    <div class="row-main">
+      {% if o.repo %}<a href="https://github.com/{{ site.github_username }}/{{ o.repo }}" class="row-title" target="_blank" rel="noopener">{{ o.title }}</a>{% else %}<span class="row-title">{{ o.title }}</span>{% endif %}
+      <p class="row-text">{{ o.summary }}</p>
+    </div>
+    <span class="row-tag">IoT</span>
+  </li>
+  {% endfor %}
+</ol>
+{% endif %}
