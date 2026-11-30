@@ -1,8 +1,9 @@
+{% assign sub = include.sub | default: "h3" %}
 {% assign items = site.research | sort: "date" | reverse %}
 <ol class="rows">
   {% for r in items %}
   <li class="row">
-    <span class="row-date">{{ r.date | date: "%Y-%m-%d" }}</span>
+    <time class="row-date" datetime="{{ r.date | date: '%Y-%m-%d' }}" title="Research started">{{ r.date | date: "%Y-%m-%d" }}</time>
     <div class="row-main">
       <a href="{{ r.url | relative_url }}" class="row-title">{{ r.title }}</a>
       <p class="row-text">{{ r.summary }}</p>
@@ -14,18 +15,19 @@
 </ol>
 
 {% if site.data.ongoing %}
-<h3 class="sub-heading">In progress</h3>
+<{{ sub }} class="sub-heading">In progress</{{ sub }}>
 <ol class="rows">
   {% assign ongoing = site.data.ongoing | sort: "date" | reverse %}
   {% for o in ongoing %}
   <li class="row">
-    <span class="row-date">{{ o.date | date: "%Y-%m-%d" }}</span>
+    <time class="row-date" datetime="{{ o.date | date: '%Y-%m-%d' }}" title="Research started">{{ o.date | date: "%Y-%m-%d" }}</time>
     <div class="row-main">
       {% if o.repo %}<a href="https://github.com/{{ site.github_username }}/{{ o.repo }}" class="row-title" target="_blank" rel="noopener">{{ o.title }}</a>{% else %}<span class="row-title">{{ o.title }}</span>{% endif %}
       <p class="row-text">{{ o.summary }}</p>
     </div>
-    <span class="row-tag">IoT</span>
+    <span class="row-tag">{{ o.category | default: "IoT" }}</span>
   </li>
   {% endfor %}
 </ol>
 {% endif %}
+<p class="list-note">Dates show when each piece of research started.</p>

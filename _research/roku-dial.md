@@ -31,10 +31,12 @@ All of it unauthenticated, while the "protected" commands right next to it are c
 
 ## Why it matters
 
-This is the same class of issue as a documented smart-TV DIAL flaw in another vendor's TVs — same
-protocol, different brand — and it traces back to the original reason Roku added limited mode in the
-first place: an earlier, serious unauthenticated-control vulnerability. Roku added the lock, but
-**excluded DIAL from enforcing it.** The fix was applied to one door and not the other.
+It's the same class of issue as
+[CVE-2026-123994](https://www.cve.org/CVERecord?id=CVE-2026-123994) — unauthenticated DIAL control on
+Hisense VIDAA TVs: same protocol, different brand. Roku also has history here:
+[CVE-2018-11314](https://www.cve.org/CVERecord?id=CVE-2018-11314) showed that the same control API
+(ECP) could be driven without authorization. Limited mode now exists to restrict that API — but
+**DIAL was left out of what it enforces.** The lock covers one door and not the other.
 
 The practical takeaway is simple: a security toggle is only as good as its coverage. "Limited mode"
 reads as *"remote control is locked down,"* but a whole parallel control path was left outside the

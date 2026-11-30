@@ -44,24 +44,23 @@ what command class it carried.
 
 ## Reading the network, not just the packets
 
-A decoded frame on its own is a data point. The interesting part is what you can assemble from a
-stream of them, passively, just by sitting in the room:
+All of the captures here came from my own Z-Wave lock and hub on the bench. A decoded frame on its
+own is a data point. The interesting part is what you can assemble from a stream of them, passively:
 
 - **The network map.** Every frame names a home ID, a source node, and a destination node. Collect
-  enough of them and you can draw the network — how many homes are in range, how many devices each
-  has, and which devices talk to which.
+  enough of them and you can draw the network — which devices exist and which ones talk to which.
 - **Device roles.** The command classes in the traffic hint at what each node *is* — a door lock
   announces itself differently from a thermostat, a switch, or a sensor.
 - **The security posture.** Z-Wave has two security schemes: the old **S0** and the newer **S2**.
   S0 has a well-known weakness. The tool flags which networks are still running S0 — i.e. which ones
   are using the breakable scheme — purely from passively observed traffic.
 
-So without touching a single device, you can stand in range and learn: there are *N* Z-Wave networks
-here, this one has a lock and three sensors, and it's still on the weak security scheme.
+On my own network, that meant confirming — without touching the device — that the lock's command
+traffic was wrapped in S0, the weak scheme, rather than S2.
 
 ## Why it matters
 
-This is SIGINT at the hobby-bench scale, and the point is the method. Writing the demodulator by
+This is SIGINT at bench scale, and the point is the method. Writing the demodulator by
 hand — instead of reaching for a decoder someone else wrote — is what makes the rest possible: the
 network mapping, the role guessing, and the S0 detection are all things you can only do once you
 genuinely own every step from raw samples to decoded command. The same approach carries over to the

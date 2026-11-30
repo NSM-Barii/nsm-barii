@@ -4,18 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{% if page.title and page.url != '/' %}{{ page.title }} — {{ site.profile.name }}{% else %}{{ site.profile.name }} — {{ site.profile.role }}{% endif %}</title>
-  <meta name="description" content="{{ page.summary | default: site.description | strip_newlines }}" />
+  <meta name="description" content="{{ page.summary | default: site.description | strip_newlines | escape }}" />
   <link rel="canonical" href="{{ page.url | absolute_url }}" />
   <link rel="icon" href="{{ '/assets/icons/favicon.svg' | relative_url }}" type="image/svg+xml" />
   <link rel="icon" href="{{ '/assets/icons/favicon.ico' | relative_url }}" sizes="32x32" />
   <link rel="apple-touch-icon" href="{{ '/assets/icons/apple-touch-icon.png' | relative_url }}" />
   <meta name="theme-color" content="#0f1211" />
 
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content="{% if page.collection == 'research' %}article{% else %}website{% endif %}" />
   <meta property="og:site_name" content="NSM-Barii" />
-  <meta property="og:title" content="{% if page.title and page.url != '/' %}{{ page.title }}{% else %}{{ site.profile.name }} — {{ site.profile.role }}{% endif %}" />
-  <meta property="og:description" content="{{ page.summary | default: site.description | strip_newlines }}" />
+  <meta property="og:title" content="{% if page.title and page.url != '/' %}{{ page.title | escape }}{% else %}{{ site.profile.name | escape }} — {{ site.profile.role | escape }}{% endif %}" />
+  <meta property="og:description" content="{{ page.summary | default: site.description | strip_newlines | escape }}" />
   <meta property="og:url" content="{{ page.url | absolute_url }}" />
+  <meta property="og:image" content="{{ '/assets/images/barii.jpg' | absolute_url }}?v={{ site.time | date: '%s' }}" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:site" content="@nsm_barii" />
 
@@ -37,13 +38,13 @@
       <a href="{{ '/#contact' | relative_url }}">contact</a>
     </nav>
     <div class="header-soc">
-      <a href="{{ site.socials.github }}" target="_blank" rel="noopener" title="GitHub">{% include icons.html name="github" %}</a>
-      <a href="{{ site.socials.youtube }}" target="_blank" rel="noopener" title="YouTube">{% include icons.html name="youtube" %}</a>
-      <a href="{{ site.socials.tiktok }}" target="_blank" rel="noopener" title="TikTok">{% include icons.html name="tiktok" %}</a>
-      <a href="{{ site.socials.instagram }}" target="_blank" rel="noopener" title="Instagram">{% include icons.html name="instagram" %}</a>
-      <a href="{{ site.socials.x }}" target="_blank" rel="noopener" title="X">{% include icons.html name="x" %}</a>
-      <a href="{{ site.socials.linkedin }}" target="_blank" rel="noopener" title="LinkedIn">{% include icons.html name="linkedin" %}</a>
-      <a href="{{ site.socials.discord }}" target="_blank" rel="noopener" title="Discord">{% include icons.html name="discord" %}</a>
+      <a href="{{ site.socials.github }}" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">{% include icons.html name="github" %}</a>
+      <a href="{{ site.socials.youtube }}" target="_blank" rel="noopener" title="YouTube" aria-label="YouTube">{% include icons.html name="youtube" %}</a>
+      <a href="{{ site.socials.tiktok }}" target="_blank" rel="noopener" title="TikTok" aria-label="TikTok">{% include icons.html name="tiktok" %}</a>
+      <a href="{{ site.socials.instagram }}" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram">{% include icons.html name="instagram" %}</a>
+      <a href="{{ site.socials.x }}" target="_blank" rel="noopener" title="X" aria-label="X">{% include icons.html name="x" %}</a>
+      <a href="{{ site.socials.linkedin }}" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">{% include icons.html name="linkedin" %}</a>
+      <a href="{{ site.socials.discord }}" target="_blank" rel="noopener" title="Discord" aria-label="Discord">{% include icons.html name="discord" %}</a>
     </div>
   </div>
 </header>
@@ -54,13 +55,13 @@
   <div class="footer-inner">
     <span>© {{ 'now' | date: "%Y" }} Jabari Lucien · NSM-Barii</span>
     <span class="footer-soc">
-      <a href="{{ site.socials.github }}" target="_blank" rel="noopener" title="GitHub">{% include icons.html name="github" %}</a>
-      <a href="{{ site.socials.youtube }}" target="_blank" rel="noopener" title="YouTube">{% include icons.html name="youtube" %}</a>
-      <a href="{{ site.socials.linkedin }}" target="_blank" rel="noopener" title="LinkedIn">{% include icons.html name="linkedin" %}</a>
-      <a href="{{ site.socials.x }}" target="_blank" rel="noopener" title="X">{% include icons.html name="x" %}</a>
-      <a href="{{ site.socials.tiktok }}" target="_blank" rel="noopener" title="TikTok">{% include icons.html name="tiktok" %}</a>
-      <a href="{{ site.socials.instagram }}" target="_blank" rel="noopener" title="Instagram">{% include icons.html name="instagram" %}</a>
-      <a href="{{ site.socials.discord }}" target="_blank" rel="noopener" title="Discord">{% include icons.html name="discord" %}</a>
+      <a href="{{ site.socials.github }}" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">{% include icons.html name="github" %}</a>
+      <a href="{{ site.socials.youtube }}" target="_blank" rel="noopener" title="YouTube" aria-label="YouTube">{% include icons.html name="youtube" %}</a>
+      <a href="{{ site.socials.linkedin }}" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">{% include icons.html name="linkedin" %}</a>
+      <a href="{{ site.socials.x }}" target="_blank" rel="noopener" title="X" aria-label="X">{% include icons.html name="x" %}</a>
+      <a href="{{ site.socials.tiktok }}" target="_blank" rel="noopener" title="TikTok" aria-label="TikTok">{% include icons.html name="tiktok" %}</a>
+      <a href="{{ site.socials.instagram }}" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram">{% include icons.html name="instagram" %}</a>
+      <a href="{{ site.socials.discord }}" target="_blank" rel="noopener" title="Discord" aria-label="Discord">{% include icons.html name="discord" %}</a>
     </span>
   </div>
 </footer>

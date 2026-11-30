@@ -5,15 +5,23 @@ title: Home
 <main class="page">
 
   <section class="intro">
-    <h1 class="intro-name">Jabari <span>"Barii"</span> Lucien</h1>
-    <p class="intro-role">{{ site.profile.role }}</p>
-    <p class="intro-bio">I research how connected devices fail at the radio and protocol layer — BLE, WiFi, Z-Wave and other sub-GHz links, and the cloud services behind them. My work covers IoT vulnerability research and disclosure, protocol demodulation from raw IQ with software-defined radio, and passive, receive-only counter-UAS detection. {{ site.profile.study }}.</p>
-    <p class="intro-links">
-      <a href="mailto:{{ site.profile.email }}">email</a>
-      <a href="{{ site.socials.github }}" target="_blank" rel="noopener">github</a>
-      <a href="{{ site.socials.linkedin }}" target="_blank" rel="noopener">linkedin</a>
-      <a href="{{ site.socials.youtube }}" target="_blank" rel="noopener">youtube</a>
-    </p>
+    <div class="intro-grid">
+      <div class="intro-text">
+        <h1 class="intro-name">Jabari <span>"Barii"</span> Lucien</h1>
+        <p class="intro-role">{{ site.profile.role }}</p>
+        <p class="intro-bio">I research how connected devices fail at the radio and protocol layer — BLE, WiFi, Z-Wave and other sub-GHz links, and the cloud services behind them. My work covers IoT vulnerability research and disclosure, protocol demodulation from raw IQ with software-defined radio, and passive, receive-only counter-UAS detection. {{ site.profile.study }}.</p>
+        <p class="intro-links">
+          <a href="mailto:{{ site.profile.email }}">email</a>
+          <a href="{{ site.socials.github }}" target="_blank" rel="noopener">github</a>
+          <a href="{{ site.socials.linkedin }}" target="_blank" rel="noopener">linkedin</a>
+          <a href="{{ site.socials.youtube }}" target="_blank" rel="noopener">youtube</a>
+        </p>
+      </div>
+      <figure class="intro-photo">
+        <img src="{{ '/assets/images/barii.jpg' | relative_url }}?v={{ site.time | date: '%s' }}" alt="Jabari Lucien holding the Tarkin drone detection system" width="640" height="800" />
+        <div class="flags">{% include flags.html %}</div>
+      </figure>
+    </div>
   </section>
 
   <section id="research">
@@ -26,7 +34,7 @@ title: Home
     {% assign rows = site.data.disclosures | sort: "date" | reverse %}
     <table class="advisories">
       <thead>
-        <tr><th>Date</th><th>Product</th><th>Finding</th><th>Status</th></tr>
+        <tr><th>Started</th><th>Product</th><th>Finding</th><th>Status</th></tr>
       </thead>
       <tbody>
         {% for d in rows %}
@@ -58,7 +66,7 @@ title: Home
           <a href="{{ i.url }}" class="row-title" target="_blank" rel="noopener">{{ i.title }}</a>
           <p class="row-text">{{ i.outlet }}</p>
         </div>
-        <span class="row-tag">Podcast</span>
+        <span class="row-tag">{{ i.type | default: "Interview" }}</span>
       </li>
       {% endfor %}
     </ol>

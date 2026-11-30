@@ -5,7 +5,11 @@ date: 2026-11-20
 summary: "A full-stack audit of a popular 3D printer ecosystem — from the printer firmware on the LAN to the vendor's public cloud infrastructure. 26 distinct findings submitted across two batches: unauthenticated control, path traversal, hardcoded secrets, exposed update servers, and leaked source."
 status: "26 submissions · VulnCheck · awaiting IDs"
 tags: [IoT, 3D Printer, Firmware, Cloud, Supply Chain, CVE]
-repo: flashforge-web-infrastructure
+repos:
+  - name: flashforge-5m-pro-vulnerabilities
+    label: Firmware findings
+  - name: flashforge-web-infrastructure
+    label: Web infrastructure findings
 ---
 
 ## Summary
@@ -25,13 +29,14 @@ awaiting CVE assignment:
 
 The Adventurer 5M Pro exposes several services on the local network with little to no authentication.
 The findings here range from **unauthenticated control of the printer** to **filesystem access** and
-**hardcoded credentials baked into the firmware image** — the same secrets on every unit shipped.
+**hardcoded credentials baked into the firmware image** — the same secrets on every unit running
+that firmware.
 
 Representative classes of finding:
 
 - Unauthenticated command execution over the printer's control port
 - Path traversal allowing read / write / delete outside the intended directory
-- Hardcoded root and WiFi credentials, identical across all units
+- Hardcoded root and WiFi credentials, identical across every unit on that firmware
 - Unsigned firmware updates that run with full privileges
 - Unauthenticated access to the on-board camera stream
 
@@ -56,8 +61,8 @@ What surfaced included:
 
 ## Why it matters
 
-A device-only audit misses half the system. A consumer device is only half of it — the other
-half is the vendor's backend that every unit in the field trusts implicitly. This campaign audited
+A device-only audit misses half the system: the other half is the vendor's backend that every unit
+in the field trusts implicitly. This campaign audited
 **both halves of the same ecosystem** and found the security model thin at both layers: weak on the
 printer, and weaker on the infrastructure the printer depends on.
 

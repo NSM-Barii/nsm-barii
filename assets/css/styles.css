@@ -6,11 +6,11 @@
   --text:    #dde3df;
   --bright:  #f1f4f2;
   --dim:     #8e9a93;
-  --faint:   #5c6661;
+  --faint:   #76807b;
   --accent:  #7fc8a0;
   --sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
-  --w: 820px;
+  --w: 960px;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -95,6 +95,26 @@ section { padding-top: 56px; scroll-margin-top: 64px; }
 /* ── INTRO ── */
 .intro { padding-top: 64px; }
 
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 260px;
+  gap: 56px;
+  align-items: start;
+}
+
+.intro-photo { margin: 0; }
+.intro-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.flags { display: flex; justify-content: center; gap: 12px; margin-top: 14px; }
+.flag { display: block; line-height: 0; }
+.flag svg { height: 30px; width: auto; border: 1px solid var(--border); }
+
 .intro-name {
   font-size: clamp(2rem, 5vw, 2.75rem);
   font-weight: 700;
@@ -135,7 +155,7 @@ section { padding-top: 56px; scroll-margin-top: 64px; }
 
 .row-title { font-weight: 600; color: var(--bright); }
 .row-title:hover { color: var(--accent); text-decoration: none; }
-.row-text { font-size: 0.92rem; color: var(--dim); margin-top: 3px; }
+.row-text { font-size: 0.92rem; color: var(--dim); margin-top: 3px; max-width: 680px; }
 .row-status { display: inline-block; font-family: var(--mono); font-size: 0.74rem; color: var(--accent); margin-top: 6px; }
 
 .row-tag {
@@ -195,6 +215,7 @@ section { padding-top: 56px; scroll-margin-top: 64px; }
 .tool dd { font-size: 0.92rem; color: var(--dim); }
 .tool-meta { display: block; font-family: var(--mono); font-size: 0.72rem; color: var(--faint); margin-top: 4px; }
 
+.list-note { margin-top: 14px; font-family: var(--mono); font-size: 0.72rem; color: var(--faint); }
 .more { margin-top: 18px; font-family: var(--mono); font-size: 0.85rem; }
 .contact-list { margin-top: 8px; }
 
@@ -285,7 +306,13 @@ section { padding-top: 56px; scroll-margin-top: 64px; }
 .footer-soc svg { width: 14px; height: 14px; fill: currentColor; }
 
 /* ── RESPONSIVE ── */
+@media (max-width: 820px) {
+  .intro-grid { grid-template-columns: 1fr 200px; gap: 32px; }
+}
+
 @media (max-width: 720px) {
+  .intro-grid { grid-template-columns: 1fr; gap: 28px; }
+  .intro-photo { order: -1; max-width: 220px; }
   .header-inner { padding: 10px 16px; gap: 8px 18px; }
   .header-soc { margin-left: 0; width: 100%; }
   .page { padding: 0 16px 32px; }
