@@ -6,9 +6,9 @@
   <title>{% if page.title and page.url != '/' %}{{ page.title }} — {{ site.profile.name }}{% else %}{{ site.profile.name }} — {{ site.profile.role }}{% endif %}</title>
   <meta name="description" content="{{ page.summary | default: site.description | strip_newlines }}" />
   <link rel="canonical" href="{{ page.url | absolute_url }}" />
-  <link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml" />
-  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="32x32" />
-  <link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}" />
+  <link rel="icon" href="{{ '/assets/icons/favicon.svg' | relative_url }}" type="image/svg+xml" />
+  <link rel="icon" href="{{ '/assets/icons/favicon.ico' | relative_url }}" sizes="32x32" />
+  <link rel="apple-touch-icon" href="{{ '/assets/icons/apple-touch-icon.png' | relative_url }}" />
   <meta name="theme-color" content="#0f1211" />
 
   <meta property="og:type" content="website" />
@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="{{ '/css/styles.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
+  <link rel="stylesheet" href="{{ '/assets/css/styles.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
 </head>
 <body>
 
